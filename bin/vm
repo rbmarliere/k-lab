@@ -39,7 +39,7 @@ run)
 	mkdir -p "$HOME"
 	exec "$bin/vng" "$OUTPUT_DIR" "${ROOT_DISK:?ROOT_DISK is required for VM boots}" \
 		--rodir "/mnt/src=$BUILD_DIR" --rwdir "/mnt/build=$OUTPUT_DIR" \
-		--ssh-tcp --ssh "${VNG_PORT:-22000}" --memory "${VNG_MEM:-1G}" \
+		--memory "${VNG_MEM:-1G}" \
 		"$@" -- sleep infinity
 	;;
 console)
@@ -47,7 +47,7 @@ console)
 	exec tail -n 0 -F -s 0.1 -- "$state/vnglog"
 	;;
 exec)
-	exec "$VNG" --cwd /mnt/build --user root --ssh-tcp --ssh-client "${VNG_PORT:-22000}" -- "$@"
+	exec "$bin/vng" --ssh-client "$@"
 	;;
 stop) stop ;;
 *)
