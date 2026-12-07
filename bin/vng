@@ -7,7 +7,12 @@ ssh_port=${VNG_PORT:-22000}
 
 if [[ ${1-} == --ssh-client ]]; then
 	shift
-	exec "$vng" --cwd /mnt/build --user root --ssh-tcp --ssh-client "$ssh_port" -- "$@"
+	exec "$vng" \
+		--cwd /mnt/build \
+		--user root \
+		--ssh-tcp \
+		--ssh-client "$ssh_port" \
+		-- "$@"
 fi
 
 kernel=${1:?usage: vng <kernel> <root-disk> [vng-args...]}
@@ -22,15 +27,25 @@ case ${VNG_SNAPSHOT:-1} in
 *) echo 'VNG_SNAPSHOT must be 0 or 1' >&2; exit 2 ;;
 esac
 
-args=("$vng" --run "$kernel" \
-	--root-disk "$disk" \
-	--root-dev "${VNG_ROOT_DEV:-/dev/vda}" \
-	--root-fstype "${VNG_ROOT_FSTYPE:-ext4}" \
-	--arch "$("$bin/cross" vng-arch "$arch")" \
-	--busybox "${BUSYBOX:-$("$bin/cross" busybox-path "$arch")}" \
-	--user root --verbose --network user --force-9p \
-	--no-virtme-ng-init --rw --qemu-opts="$qemu_opts" \
-	--ssh-tcp --ssh "$ssh_port" "$@")
+args=(
+	"$vng"
+	--run "$kernel"
+	--root-disk "$disk"
+	--root-dev "${VNG_ROOT_DEV:-/dev/vda}"
+	--root-fstype "${VNG_ROOT_FSTYPE:-ext4}"
+	--arch "$("$bin/cross" vng-arch "$arch")"
+	--busybox "${BUSYBOX:-$("$bin/cross" busybox-path "$arch")}"
+	--user root
+	--verbose
+	--network user
+	--force-9p
+	--no-virtme-ng-init
+	--rw
+	--qemu-opts="$qemu_opts"
+	--ssh-tcp
+	--ssh "$ssh_port"
+	"$@"
+)
 if [[ -n ${TMP_DIR-} ]]; then
 	mkdir -p -- "$TMP_DIR"
 	printf '%q ' "${args[@]}" >"$TMP_DIR/cmdline-vng"
