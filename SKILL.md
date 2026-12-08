@@ -156,6 +156,9 @@ more. Inspect a guest timeout rather than extending the wait.
    runner for background launch errors. Use `ktestlog` for phase decisions and
    captured guest output for kernel diagnostics. For VM mismatches, inspect the
    recorded vng invocation and QEMU preview rather than bypassing the wrapper.
+   For earlier runs, check `TMP_DIR/failures/<run>/` and
+   `TMP_DIR/successes/<run>/` for logs and kernel configs saved by default.
+   See [Logs and artifacts](README.md#logs-and-artifacts).
 
 For job reproduction, compare every failure with the reported signature before
 investigating. A different phase or message is a blocker, not kernel evidence.
