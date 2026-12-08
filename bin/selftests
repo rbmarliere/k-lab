@@ -7,7 +7,7 @@ OUTPUT_DIR=$(realpath -e -- "${OUTPUT_DIR:?OUTPUT_DIR is required}")
 export BUILD_DIR OUTPUT_DIR
 source=$(realpath -e -- "${SELFTEST_SOURCE:-$BUILD_DIR}")
 src=$source/tools/testing/selftests
-work=$(realpath -m -- "${TMP_DIR:?TMP_DIR is required}/selftests")
+work=$(realpath -m -- "$OUTPUT_DIR/kselftest")
 [[ -f $source/Makefile && -f $src/Makefile ]] || {
 	echo 'selftests: SELFTEST_SOURCE must name a Linux source tree' >&2
 	exit 1

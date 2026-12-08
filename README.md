@@ -340,9 +340,9 @@ SELFTEST_TARGETS = mm net
 Keep that checkout at the revision you want; `k-lab` does not fetch or update
 it. The source path and git revision are logged before building headers.
 
-Headers from `SELFTEST_SOURCE` are generated into `TMP_DIR/selftests/headers`,
+Headers from `SELFTEST_SOURCE` are generated into `OUTPUT_DIR/kselftest/headers`,
 then the selected collections build with userspace intermediates in
-`TMP_DIR/selftests/build`. Both steps run in `CHROOT_USER`, with external
+`OUTPUT_DIR/kselftest/build`. Both steps run in `CHROOT_USER`, with external
 source and workspace paths bound into the chroot. `O` and `KDIR` still point at
 the prepared output of the kernel under test for module builds; module output
 follows each collection's rules.
