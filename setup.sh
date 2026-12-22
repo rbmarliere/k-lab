@@ -44,14 +44,14 @@ if ! "$dir/bin/find-vng" >/dev/null; then
 fi
 
 if [[ -t 0 && ! -e $dir/tools/busybox-static-builder ]]; then
-	echo 'k-lab needs a statically linked BusyBox for each guest architecture.'
+	printf '\nk-lab needs a statically linked BusyBox for each guest architecture.\n'
 	echo 'busybox-static-builder provides scripts to build these binaries.'
 	if read -r -p 'Clone busybox-static-builder into tools/? [y/N] ' answer; then
 		case ${answer,,} in
 			y|yes)
-				git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
+				git clone --quiet https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
 				changed=1
-				echo 'To build a static BusyBox (example: x86_64):'
+				printf '\nTo build a static BusyBox (example: x86_64):\n'
 				printf '  cd %q\n' "$dir/tools/busybox-static-builder"
 				echo '  ./prepare x86_64    # may install packages via sudo/zypper'
 				echo '  ./build x86_64'
