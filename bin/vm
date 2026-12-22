@@ -3,7 +3,6 @@ set -e
 
 bin=$(dirname -- "$(realpath -- "$0")")
 state=${TMP_DIR:?TMP_DIR is required}
-VNG=${VNG:-$bin/../tools/virtme-ng/vng}
 export HOME=$state/home TMPDIR=$state
 
 stop() {
@@ -27,6 +26,8 @@ command=${1:?usage: vm <start|stop|console|exec>}
 shift
 case $command in
 start)
+	export VNG
+	VNG=$("$bin/find-vng")
 	stop
 	mkdir -p "$HOME"
 	printf '#!/usr/bin/env bash\nexec env TMP_DIR=%q VNG=%q VNG_PORT=%q %q exec "$@"\n' \

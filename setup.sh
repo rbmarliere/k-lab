@@ -36,8 +36,15 @@ setup_ktest() {
 }
 
 setup_ktest
-[[ -e $dir/tools/virtme-ng ]] ||
+if vng=$("$dir/bin/find-vng"); then
+	if [[ -z ${VNG:-} && ! -x $dir/tools/virtme-ng/vng ]]; then
+		printf 'virtme-ng: using %s\n' "$vng"
+		echo 'Symlink tools/virtme-ng to use a local checkout.'
+	fi
+else
+	[[ -z ${VNG:-} ]] || exit 1
 	git clone https://github.com/arighi/virtme-ng "$dir/tools/virtme-ng"
+fi
 [[ -e $dir/tools/busybox-static-builder ]] ||
 	git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
 printf 'Build a static busybox, then source %s/k-lab.sh\n' "$dir"
