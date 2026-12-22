@@ -44,7 +44,8 @@ Optionally edit `setup.conf`, then:
 source /path/to/k-lab/k-lab.sh
 ```
 
-Setup downloads the latest upstream `ktest.pl` into `tools/ktest/` on each run
+Setup checks the `for-next` branch of Rostedt's `linux-ktest.git` on each run
+and refreshes `tools/ktest/` only when the revision changes,
 unless `tools/ktest` is a symlink. It also clones missing `virtme-ng` and
 busybox-builder checkouts. It does not install packages or provision root
 filesystems. Existing local checkouts can be symlinked into `tools/` instead.
