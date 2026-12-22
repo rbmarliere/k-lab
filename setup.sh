@@ -45,6 +45,18 @@ else
 	[[ -z ${VNG:-} ]] || exit 1
 	git clone https://github.com/arighi/virtme-ng "$dir/tools/virtme-ng"
 fi
-[[ -e $dir/tools/busybox-static-builder ]] ||
-	git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
-printf 'Build a static busybox, then source %s/k-lab.sh\n' "$dir"
+
+if [[ -t 0 && ! -e $dir/tools/busybox-static-builder ]]; then
+	echo 'k-lab needs a statically linked BusyBox for each guest architecture.'
+	echo 'busybox-static-builder provides scripts to build these binaries.'
+	if read -r -p 'Clone busybox-static-builder into tools/? [y/N] ' answer; then
+		case ${answer,,} in
+			y|yes) git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder" ;;
+		esac
+	fi
+fi
+
+printf '\nStatic BusyBox (one per guest architecture):\n'
+echo "  Default: tools/busybox-static-builder/\${KLAB_ARCH}/bin/busybox"
+echo '  Override: set BUSYBOX in setup.conf'
+printf '\nTo activate k-lab:\n  source %q/k-lab.sh\n' "$dir"

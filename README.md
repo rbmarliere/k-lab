@@ -49,10 +49,13 @@ and refreshes `tools/ktest/` only when the revision changes,
 unless `tools/ktest` is a symlink. It uses `VNG` from the environment, then
 `tools/virtme-ng/vng`, then `vng` on `PATH`. If none is available, setup clones
 `virtme-ng`. To prefer a local checkout, symlink it at `tools/virtme-ng`.
-Setup also clones the busybox builder if missing. It does not install packages or provision root
+Interactive setup offers to clone `busybox-static-builder` if missing. Press
+Enter to skip it. Noninteractive setup skips the clone. Setup does not install
+packages or provision root
 filesystems. Existing local checkouts can be symlinked into `tools/` instead.
 
-Provide a static busybox for every guest architecture. On openSUSE, the
+Provide a static BusyBox for each guest architecture. The default path is
+`tools/busybox-static-builder/${KLAB_ARCH}/bin/busybox`. On openSUSE, the
 external builder can prepare dependencies and build it:
 
 ```bash
