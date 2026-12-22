@@ -3,7 +3,7 @@ set -e
 
 dir=$(dirname -- "$(realpath -- "$0")")
 if [[ ! -L $dir/tools/ktest ]]; then
-	url=https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/tools/testing/ktest
+	url=https://git.kernel.org/pub/scm/linux/kernel/git/rostedt/linux-ktest.git/plain/tools/testing/ktest
 	for file in \
 		ktest.pl config-bisect.pl sample.conf \
 		examples/README \
@@ -14,7 +14,7 @@ if [[ ! -L $dir/tools/ktest ]]; then
 		examples/bootconfigs/verify-{boottrace,functiongraph,tracing}.sh; do
 		dest=$dir/tools/ktest/$file
 		mkdir -p -- "$(dirname -- "$dest")"
-		curl -fL "$url/$file" -o "$dest.tmp"
+		curl -fL "$url/$file?h=for-next" -o "$dest.tmp"
 		case $file in
 			*.pl|*.sh) chmod +x "$dest.tmp" ;;
 		esac
