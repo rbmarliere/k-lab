@@ -51,6 +51,10 @@ if [[ -t 0 && ! -e $dir/tools/busybox-static-builder ]]; then
 			y|yes)
 				git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
 				changed=1
+				echo 'To build a static BusyBox (example: x86_64):'
+				printf '  cd %q\n' "$dir/tools/busybox-static-builder"
+				echo '  ./prepare x86_64    # may install packages via sudo/zypper'
+				echo '  ./build x86_64'
 				;;
 		esac
 	fi
