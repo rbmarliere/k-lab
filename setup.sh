@@ -2,6 +2,7 @@
 set -e
 
 dir=$(dirname -- "$(realpath -- "$0")")
+changed=0
 
 setup_ktest() {
 	local repo=https://git.kernel.org/pub/scm/linux/kernel/git/rostedt/linux-ktest.git
@@ -11,7 +12,6 @@ setup_ktest() {
 	rev=$(git ls-remote --exit-code "$repo" refs/heads/for-next)
 	rev=${rev%%$'\t'*}
 	if [[ -f $ktest/.revision && $(<"$ktest/.revision") == "$rev" ]]; then
-		printf 'ktest: up to date (%s)\n' "${rev:0:12}"
 		return 0
 	fi
 
@@ -33,17 +33,14 @@ setup_ktest() {
 		mv -- "$dest.tmp" "$dest"
 	done
 	printf '%s\n' "$rev" > "$ktest/.revision"
+	changed=1
 }
 
 setup_ktest
-if vng=$("$dir/bin/find-vng"); then
-	if [[ -z ${VNG:-} && ! -x $dir/tools/virtme-ng/vng ]]; then
-		printf 'virtme-ng: using %s\n' "$vng"
-		echo 'Symlink tools/virtme-ng to use a local checkout.'
-	fi
-else
+if ! "$dir/bin/find-vng" >/dev/null; then
 	[[ -z ${VNG:-} ]] || exit 1
 	git clone https://github.com/arighi/virtme-ng "$dir/tools/virtme-ng"
+	changed=1
 fi
 
 if [[ -t 0 && ! -e $dir/tools/busybox-static-builder ]]; then
@@ -51,12 +48,21 @@ if [[ -t 0 && ! -e $dir/tools/busybox-static-builder ]]; then
 	echo 'busybox-static-builder provides scripts to build these binaries.'
 	if read -r -p 'Clone busybox-static-builder into tools/? [y/N] ' answer; then
 		case ${answer,,} in
-			y|yes) git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder" ;;
+			y|yes)
+				git clone https://github.com/rbmarliere/busybox-static-builder "$dir/tools/busybox-static-builder"
+				changed=1
+				;;
 		esac
 	fi
 fi
 
+for busybox in "$dir"/tools/busybox-static-builder/*/bin/busybox; do
+	if [[ -f $busybox && -x $busybox ]]; then
+		(( changed )) || echo 'k-lab: nothing to do'
+		exit 0
+	fi
+done
+
 printf '\nStatic BusyBox (one per guest architecture):\n'
 echo "  Default: tools/busybox-static-builder/\${KLAB_ARCH}/bin/busybox"
 echo '  Override: set BUSYBOX in setup.conf'
-printf '\nTo activate k-lab:\n  source %q/k-lab.sh\n' "$dir"
