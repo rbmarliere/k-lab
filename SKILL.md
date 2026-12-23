@@ -124,6 +124,9 @@ before the assertion.
   assembling a separate SSH command.
 - Keep build and guest-generated artifacts in `OUTPUT_DIR`. Do not commit run
   artifacts or delete unrelated build state.
+- Mark every workaround the user did not request (e.g. an altered build flag,
+  a staged header or an edited source) with a `# WORKAROUND:` comment where it
+  is applied in the config.
 
 ## Run and iterate
 
@@ -211,6 +214,9 @@ unsuccessful attempt.
 
 Give absolute paths for the test config directory and each run's `TMP_DIR`.
 State whether the test config was created, modified, or reused unchanged.
+
+**Mandatory:** before every report, `grep -rn WORKAROUND` the test directory
+and flag each affected verdict next to it, in every summary and rerun report.
 
 Then state the goal and assertion, test path, exact commands and environment.
 For each run, give the kernel and (if applicable) suite
